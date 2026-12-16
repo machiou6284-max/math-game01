@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小一10以內加減法三階段心算閃算訓練 - 進階教學版</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --stage1: #059669;
+    --stage2: #d97706;
+    --stage3: #7c3aed;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 780px;
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12);
+    padding: 28px 32px;
+    text-align: center;
+    border: 4px solid #bae6fd;
+  }
+
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.9rem;
+    color: var(--primary-dark);
+  }
+
+  .subtitle {
+    color: #64748b;
+    margin-bottom: 20px;
+    font-size: 1rem;
+  }
+
+  /* 三階段分頁標籤 */
+  .stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stage-tab {
+    padding: 12px 8px;
+    border-radius: 14px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #475569;
+    transition: all 0.15s;
+  }
+
+  .stage-tab small {
+    display: block;
+    font-weight: normal;
+    font-size: 0.82rem;
+    margin-top: 2px;
+  }
+
+  .stage-tab.active[data-stage="1"] {
+    background: #ecfdf5;
+    border-color: var(--stage1);
+    color: var(--stage1);
+  }
+
+  .stage-tab.active[data-stage="2"] {
+    background: #fffbeb;
+    border-color: var(--stage2);
+    color: var(--stage2);
+  }
+
+  .stage-tab.active[data-stage="3"] {
+    background: #f5f3ff;
+    border-color: var(--stage3);
+    color: var(--stage3);
+  }
+
+  .stage-desc {
+    background: #f1f5f9;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #334155;
+    margin-bottom: 18px;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .setting-box {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .setting-box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #334155;
+    font-size: 0.98rem;
+  }
+
+  select {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 1.02rem;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: white;
+    font-weight: bold;
+    color: var(--text);
+  }
+
+  .btn-start {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 44px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--primary-dark);
+    transition: transform 0.1s, box-shadow 0.1s;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn-start:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* 遊戲區 */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eff6ff;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  .strategy-badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .timer-bar-wrap {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--warning);
+    transition: width 0.05s linear;
+  }
+
+  .question-stage {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #fafafa;
+    border-radius: 20px;
+    border: 3px dashed #cbd5e1;
+    margin-bottom: 20px;
+    position: relative;
+    padding: 20px;
+  }
+
+  .question-text {
+    font-size: 4.4rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+
+  .flash-mask {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #64748b;
+  }
+
+  .feedback-badge {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 1.35rem;
+    font-weight: bold;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .feedback-correct {
+    background: #dcfce7;
+    color: var(--success);
+  }
+
+  .feedback-wrong {
+    background: #fee2e2;
+    color: var(--danger);
+  }
+
+  /* 骰子與撲克點數 (第一階段：一眼認數) */
+  .dice-wrap {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+  }
+
+  .dice-box {
+    width: 110px;
+    height: 110px;
+    background: white;
+    border: 4px solid #334155;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 12px;
+    box-shadow: 0 6px 0 #cbd5e1;
+  }
+
+  .pip {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1e293b;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .pip.red {
+    background: #dc2626;
+  }
+
+  /* 十格陣 Ten Frame (第二階段與提示鷹架) */
+  .ten-frame {
+    display: grid;
+    grid-template-columns: repeat(5, 46px);
+    grid-template-rows: repeat(2, 46px);
+    gap: 4px;
+    background: #334155;
+    padding: 5px;
+    border-radius: 10px;
+    margin: 12px auto;
+  }
+
+  .tf-cell {
+    background: #ffffff;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tf-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
+
+  .tf-dot.blue { background: #2563eb; }
+  .tf-dot.orange { background: #f97316; }
+  .tf-dot.cross {
+    background: #cbd5e1;
+    position: relative;
+  }
+  .tf-dot.cross::after {
+    content: "✕";
+    color: #dc2626;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  /* 分合家族圖示 Number Bond */
+  .bond-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+  }
+
+  .bond-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 4px solid #d97706;
+    background: #fffbeb;
+    font-size: 2.2rem;
+    font-weight: 900;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #92400e;
+  }
+
+  .bond-circle.target {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-style: dashed;
+  }
+
+  .bond-bottom {
+    display: flex;
+    gap: 48px;
+    position: relative;
+  }
+
+  /* 心算策略口訣提示框 */
+  .strategy-tip {
+    margin-top: 12px;
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #92400e;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: bold;
+  }
+
+  .btn-hint {
+    background: #fef3c7;
+    color: #b45309;
+    border: 2px solid #fcd34d;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+
+  /* 0~10 大按鈕鍵盤 */
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  .key-btn {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-bottom: 5px solid #94a3b8;
+    border-radius: 14px;
+    padding: 15px 0;
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.08s;
+  }
+
+  .key-btn:hover { background: #f1f5f9; }
+  .key-btn:active { transform: translateY(3px); border-bottom-width: 2px; }
+  .key-btn.span-2 { grid-column: span 2; }
+
+  /* 結算區 */
+  .result-summary {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 18px 0;
+    font-size: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .wrong-list {
+    text-align: left;
+    background: #fff1f2;
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    color: #9f1239;
+    font-size: 1.05rem;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: #64748b;
+    color: white;
+    border: none;
+    padding: 14px 26px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 540px) {
+    .question-text { font-size: 3.3rem; }
+    .stage-tabs { grid-template-columns: 1fr; }
+    .keypad { grid-template-columns: repeat(4, 1fr); }
+    .key-btn.span-2 { grid-column: span 1; }
+    .ten-frame { grid-template-columns: repeat(5, 38px); grid-template-rows: repeat(2, 38px); }
+    .tf-dot { width: 28px; height: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 1. 設定主畫面 -->
+  <div id="setup-screen">
+    <h1>⚡ 小一10以內加減法三階段閃算</h1>
+    <div class="subtitle">具象數感 → 半具象分合 → 抽象心算提速</div>
+
+    <!-- 認知發展三階段切換 -->
+    <div class="stage-tabs">
+      <div class="stage-tab active" data-stage="1" onclick="selectStage(1)">
+        第一階段：具象數感
+        <small>一眼認數（點數直覺）</small>
+      </div>
+      <div class="stage-tab" data-stage="2" onclick="selectStage(2)">
+        第二階段：數的分合
+        <small>十格陣與分合家族</small>
+      </div>
+      <div class="stage-tab" data-stage="3" onclick="selectStage(3)">
+        第三階段：心算策略
+        <small>數下去/想加算減/湊10</small>
+      </div>
+    </div>
+
+    <div id="stage-desc" class="stage-desc"></div>
+
+    <div class="settings-grid">
+      <div class="setting-box">
+        <label>1. 選擇本階段練習單元</label>
+        <select id="topic-select"></select>
+      </div>
+
+      <div class="setting-box">
+        <label>2. 閃算視覺節奏</label>
+        <select id="flash-mode">
+          <option value="normal" selected>一般計時 (題目持續顯示)</option>
+          <option value="flash-2">快閃記憶 (顯示 2 秒後隱藏)</option>
+          <option value="flash-1">極速快閃 (顯示 1 秒後隱藏)</option>
+        </select>
+      </div>
+
+      <div class="setting-box">
+        <label>3. 題數與每題限時</label>
+        <select id="quiz-rule">
+          <option value="10-10">10 題 / 每題 10 秒 (起步練習)</option>
+          <option value="10-6" selected>10 題 / 每題 6 秒 (熟練提速)</option>
+          <option value="15-4">15 題 / 每題 4 秒 (反射挑戰)</option>
+          <option value="10-0">10 題 / 不限時 (無壓力引導)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="startGame()">開始練習 ▶</button>
+  </div>
+
+  <!-- 2. 遊戲作答畫面 -->
+  <div id="game-screen" class="hidden">
+    <div class="status-bar">
+      <span id="progress-text">第 1 / 10 題</span>
+      <span id="score-text" style="color: var(--success);">答對：0</span>
+      <button onclick="quitGame()" style="border:none; background:#e2e8f0; padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">結束</button>
+    </div>
+
+    <div class="timer-bar-wrap" id="timer-wrap">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="question-stage">
+      <div id="strategy-badge" class="strategy-badge"></div>
+      <div id="feedback-badge" class="feedback-badge hidden"></div>
+      
+      <!-- 題目展示區（含純算式、骰子點數、十格陣、分合圖） -->
+      <div id="visual-stage"></div>
+      <div id="question-text" class="question-text"></div>
+      <div id="flash-mask" class="flash-mask hidden">👀 憑剛才看到的數量作答！</div>
+      
+      <button id="btn-hint" class="btn-hint" onclick="showHint()">💡 顯示策略與十格陣提示</button>
+      <div id="hint-container" class="hidden"></div>
+    </div>
+
+    <div class="keypad" id="keypad"></div>
+  </div>
+
+  <!-- 3. 結算畫面 -->
+  <div id="result-screen" class="hidden">
+    <h1>🎉 練習完成！</h1>
+    <div class="result-summary" id="result-summary"></div>
+    <div id="wrong-list" class="wrong-list hidden"></div>
+    <div class="btn-group">
+      <button id="btn-retry-wrong" class="btn-start hidden" style="background: var(--warning); box-shadow: 0 6px 0 #d97706;" onclick="retryWrong()">錯題重練 ↻</button>
+      <button class="btn-start" onclick="startGame()">再練一輪 ▶</button>
+      <button class="btn-secondary" onclick="backToMenu()">切換階段/單元</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 音效合成器
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(type) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+      osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(130, audioCtx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.28);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.28);
+    }
+  }
+
+  // 三階段教學單元設定
+  const stageConfig = {
+    1: {
+      desc: "<strong>【第一階段目標：建立「量」的直覺】</strong><br>擺脫從 1 開始扳手指的習慣！透過骰子與十格陣的視覺排列，訓練孩子「一眼看出數量（Subitizing）」與 5 顆一排的結構感。",
+      topics: [
+        { value: "subitize-dice", label: "1-1 單顆骰子一眼認數 (1~6)" },
+        { value: "subitize-tenframe", label: "1-2 十格陣一眼認數 (1~10，看5結構)" },
+        { value: "subitize-two-dice", label: "1-3 雙骰子點數合成 (總和10以內)" }
+      ]
+    },
+    2: {
+      desc: "<strong>【第二階段目標：掌握「數的分合」核心】</strong><br>10 以內加減法反應要快，關鍵在「分與合」。利用 2×5 十格陣與分合家族（Number Bonds），讓孩子直覺看出缺幾格、合起來是多少。",
+      topics: [
+        { value: "tf-add", label: "2-1 十格陣雙色圓片合成 (加法)" },
+        { value: "tf-sub", label: "2-2 十格陣拿走圓片分解 (減法)" },
+        { value: "tf-make10", label: "2-3 十格陣缺幾格滿10 (湊10直覺)" },
+        { value: "bond-family", label: "2-4 數字分合家族填空 (例如 5 分成 2 和 ?)" }
+      ]
+    },
+    3: {
+      desc: "<strong>【第三階段目標：心算提速策略與反射記憶】</strong><br>進入純算式抽象心算！針對不同題型運用「數下去」、「倒著數」、「想加算減」，並將「雙數」與「湊 10 配對」練成反射動作。",
+      topics: [
+        { value: "strat-count-on", label: "3-1 「數下去」策略 (大數記心裡，加1~3)" },
+        { value: "strat-count-back", label: "3-2 「倒著數」策略 (小幅度減法，減1~3)" },
+        { value: "strat-think-add", label: "3-3 「想加算減」策略 (大幅度減法，如 8-6)" },
+        { value: "mem-doubles", label: "3-4 雙數記憶反射 (1+1 到 5+5 與對應減法)" },
+        { value: "mem-make10", label: "3-5 湊10配對反射 (十的朋友：1-9, 2-8...)" },
+        { value: "strat-all-mix", label: "3-6 綜合心算挑戰 (全策略隨機混合)" }
+      ]
+    }
+  };
+
+  let currentStage = 1;
+  let questions = [];
+  let wrongQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let timeLimit = 6;
+  let flashDuration = 0;
+  let timerInterval = null;
+  let flashTimeout = null;
+  let isAnswering = false;
+  let startTime = 0;
+
+  // 初始化 0~10 鍵盤
+  const keypad = document.getElementById('keypad');
+  for (let i = 0; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'key-btn' + (i === 10 ? ' span-2' : '');
+    btn.textContent = i;
+    btn.onclick = () => submitAnswer(i);
+    keypad.appendChild(btn);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!isAnswering) return;
+    if (e.key >= '0' && e.key <= '9') {
+      submitAnswer(parseInt(e.key, 10));
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      submitAnswer(10);
+    }
+  });
+
+  function selectStage(stage) {
+    currentStage = stage;
+    document.querySelectorAll('.stage-tab').forEach(tab => {
+      tab.classList.toggle('active', parseInt(tab.dataset.stage, 10) === stage);
+    });
+    document.getElementById('stage-desc').innerHTML = stageConfig[stage].desc;
+    const select = document.getElementById('topic-select');
+    select.innerHTML = '';
+    stageConfig[stage].topics.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.value;
+      opt.textContent = t.label;
+      select.appendChild(opt);
+    });
+  }
+
+  // 初始化預設第一階段
+  selectStage(1);
+
+  // 繪製骰子 HTML (1~6點)
+  function renderDiceHTML(num) {
+    const patterns = {
+      1: [4],
+      2: [0, 8],
+      3: [0, 4, 8],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8]
+    };
+    const active = patterns[num] || [];
+    let cells = '';
+    for (let i = 0; i < 9; i++) {
+      if (active.includes(i)) {
+        const isRed = (num === 1 || num === 4) ? 'red' : '';
+        cells += `<span class="pip ${isRed}"></span>`;
+      } else {
+        cells += `<span></span>`;
+      }
+    }
+    return `<div class="dice-box">${cells}</div>`;
+  }
+
+  // 繪製十格陣 HTML (2x5)
+  function renderTenFrameHTML(blueCount, orangeCount = 0, crossCount = 0) {
+    let html = '<div class="ten-frame">';
+    for (let i = 0; i < 10; i++) {
+      let dot = '';
+      if (i < blueCount) {
+        dot = '<div class="tf-dot blue"></div>';
+      } else if (i < blueCount + orangeCount) {
+        dot = '<div class="tf-dot orange"></div>';
+      } else if (i < blueCount + orangeCount + crossCount) {
+        dot = '<div class="tf-dot cross"></div>';
+      }
+      html += `<div class="tf-cell">${dot}</div>`;
+    }
+    html += '</div>';
+    return html;
+  }
+
+  // 產生題庫與對應心算策略
+  function generateQuestions(totalCount) {
+    const topic = document.getElementById('topic-select').value;
+    const list = [];
+
+    for (let i = 0; i < totalCount; i++) {
+      let q = { topic, a: 0, b: 0, op: 'add', ans: 0, text: '', badge: '', tip: '', tfBlue: 0, tfOrange: 0, tfCross: 0 };
+
+      if (topic === 'subitize-dice') {
+        const n = Math.floor(Math.random() * 6) + 1;
+        q.ans = n;
+        q.badge = '第一階段：一眼認數（不一個個數）';
+        q.tip = n >= 4 ? `觀察四個角落或中間點，一眼認出這是 ${n}！` : `不用手指點數，直接認出這是 ${n}！`;
+        q.tfBlue = n;
+      } else if (topic === 'subitize-tenframe') {
+        const n = Math.floor(Math.random() * 10) + 1;
+        q.ans = n;
+        q.badge = '第一階段：十格陣看 5 結構';
+        q.tip = n > 5 ? `上面滿排是 5 顆，下面多了 ${n - 5} 顆，合起來就是 ${n}！` : `上面一排最多 5 顆，這裡有 ${n} 顆！`;
+        q.tfBlue = n;
+      } else if (topic === 'subitize-two-dice') {
+        const ans = Math.floor(Math.random() * 9) + 2; // 2~10
+        const minA = Math.max(1, ans - 6);
+        const maxA = Math.min(6, ans - 1);
+        const a = Math.floor(Math.random() * (maxA - minA + 1)) + minA;
+        const b = ans - a;
+        q.a = a; q.b = b; q.ans = ans;
+        q.badge = '第一階段：雙骰子點數合成';
+        q.tip = `先一眼認出左邊 ${a} 點，再接著數右邊的 ${b} 點，合起來是 ${ans}！`;
+        q.tfBlue = a; q.tfOrange = b;
+      } else if (topic === 'tf-add') {
+        const ans = Math.floor(Math.random() * 10) + 1;
+        const a = Math.floor(Math.random() * (ans + 1));
+        const b = ans - a;
+        q.a = a; q.b = b; q.op = 'add'; q.ans = ans;
+        q.text = `${a} ＋ ${b} = ?`;
+        q.badge = '第二階段：十格陣雙色合成';
+        q.tip = `藍色 ${a} 顆加上橘色 ${b} 顆，看看十格陣裡一共有幾顆？答案是 ${ans}。`;
+        q.tfBlue = a; q.tfOrange = b;
+      } else if (topic === 'tf-sub') {
+        const a = Math.floor(Math.random() * 10) + 1;
+        const b = Math.floor(Math.random() * (a + 1));
+        const ans = a - b;
+        q.a = a; q.b = b; q.op = 'sub'; q.ans = ans;
+        q.text = `${a} － ${b} = ?`;
+        q.badge = '第二階段：十格陣拿走分解';
+        q.tip = `原本有 ${a} 顆，劃掉拿走 ${b} 顆，看看還剩下幾顆藍點？剩下 ${ans} 顆。`;
+        q.tfBlue = ans; q.tfCross = b;
+      } else if (topic === 'tf-make10') {
+        const a = Math.floor(Math.random() * 10); // 0~9
+        const ans = 10 - a;
+        q.a = a; q.b = ans; q.op = 'add'; q.ans = ans;
+        q.text = `${a} ＋ ( ? ) = 10`;
+        q.badge = '第二階段：十格陣湊 10 直覺';
+        q.tip = `十格陣總共有 10 格，已經放了 ${a} 顆，數數看還有幾個空格？缺 ${ans} 格！`;
+        q.tfBlue = a;
+      } else if (topic === 'bond-family') {
+        const whole = Math.floor(Math.random() * 9) + 2; // 2~10
+        const part1 = Math.floor(Math.random() * (whole + 1));
+        const part2 = whole - part1;
+        q.a = whole; q.b = part1; q.ans = part2;
+        q.badge = '第二階段：分合家族（Number Bonds）';
+        q.tip = `想一想：${whole} 可以分成 ${part1} 和誰？反過來想「${part1} 和 ${part2} 合起來是 ${whole}」！`;
+        q.tfBlue = part2; q.tfCross = part1;
+      } else {
+        // 第三階段：心算提速策略
+        let subMode = topic;
+        if (topic === 'strat-all-mix') {
+          const pool = ['strat-count-on', 'strat-count-back', 'strat-think-add', 'mem-doubles', 'mem-make10'];
+          subMode = pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        if (subMode === 'strat-count-on') {
+          const b = Math.floor(Math.random() * 3) + 1; // 加 1~3
+          const a = Math.floor(Math.random() * (10 - b - 2)) + 3; // 3 ~ (10-b)
+          const swap = Math.random() < 0.4;
+          q.a = swap ? b : a;
+          q.b = swap ? a : b;
+          q.op = 'add'; q.ans = a + b;
+          q.text = `${q.a} ＋ ${q.b} = ?`;
+          q.badge = '策略一：「數下去」策略（大數記心裡）';
+          q.tip = `把大數字「${a}」記在腦袋裡，往後數 ${b} 步，答案就是 ${q.ans}！（不要從 1 開始數喔）`;
+          q.tfBlue = q.a; q.tfOrange = q.b;
+        } else if (subMode === 'strat-count-back') {
+          const b = Math.floor(Math.random() * 3) + 1; // 減 1~3
+          const a = Math.floor(Math.random() * (10 - 3)) + 4; // 4~10
+          q.a = a; q.b = b; q.op = 'sub'; q.ans = a - b;
+          q.text = `${a} － ${b} = ?`;
+          q.badge = '策略二：「倒著數」策略（小幅度減法）';
+          q.tip = `腦中記住「${a}」，往回倒數 ${b} 步，就是 ${q.ans}！`;
+          q.tfBlue = q.ans; q.tfCross = q.b;
+        } else if (subMode === 'strat-think-add') {
+          const a = Math.floor(Math.random() * 5) + 6; // 6~10
+          const ans = Math.floor(Math.random() * 3) + 1; // 差值 1~3
+          const b = a - ans;
+          q.a = a; q.b = b; q.op = 'sub'; q.ans = ans;
+          q.text = `${a} － ${b} = ?`;
+          q.badge = '策略三：「想加算減」（大幅度減法）';
+          q.tip = `倒數太遠容易錯！轉個彎想：「${b} 再加多少會變成 ${a}？」答案是 ${ans}！`;
+          q.tfBlue = q.ans; q.tfCross = q.b;
+        } else if (subMode === 'mem-doubles') {
+          const d = Math.floor(Math.random() * 5) + 1; // 1~5
+          if (Math.random() < 0.65) {
+            q.a = d; q.b = d; q.op = 'add'; q.ans = d * 2;
+            q.text = `${d} ＋ ${d} = ?`;
+            q.badge = '反射記憶：雙數加法（Doubles）';
+            q.tip = `雙數口訣：${d} 加 ${d} 等於 ${d * 2}，直接反射回答！`;
+            q.tfBlue = d; q.tfOrange = d;
+          } else {
+            q.a = d * 2; q.b = d; q.op = 'sub'; q.ans = d;
+            q.text = `${d * 2} － ${d} = ?`;
+            q.badge = '反射記憶：雙數的一半';
+            q.tip = `因為 ${d} ＋ ${d} = ${d * 2}，所以 ${d * 2} 減掉一半 ${d} 就是 ${d}！`;
+            q.tfBlue = d; q.tfCross = d;
+          }
+        } else if (subMode === 'mem-make10') {
+          const a = Math.floor(Math.random() * 9) + 1; // 1~9
+          const b = 10 - a;
+          if (Math.random() < 0.6) {
+            q.a = a; q.b = b; q.op = 'add'; q.ans = 10;
+            q.text = `${a} ＋ ${b} = ?`;
+            q.badge = '反射記憶：湊 10 好朋友';
+            q.tip = `十的朋友口訣：「${a} 和 ${b} 湊成 10」！`;
+            q.tfBlue = a; q.tfOrange = b;
+          } else {
+            q.a = 10; q.b = a; q.op = 'sub'; q.ans = b;
+            q.text = `10 － ${a} = ?`;
+            q.badge = '反射記憶：10 減幾（找好朋友）';
+            q.tip = `看到 10 減 ${a}，立刻找 ${a} 的好朋友是「${b}」！`;
+            q.tfBlue = b; q.tfCross = a;
+          }
+        }
+      }
+      list.push(q);
+    }
+    return list;
+  }
+
+  function startGame(customList = null) {
+    const rule = document.getElementById('quiz-rule').value.split('-');
+    const totalCount = parseInt(rule[0], 10);
+    timeLimit = parseInt(rule[1], 10);
+
+    const flashMode = document.getElementById('flash-mode').value;
+    flashDuration = flashMode === 'flash-2' ? 2000 : (flashMode === 'flash-1' ? 1000 : 0);
+
+    questions = customList || generateQuestions(totalCount);
+    wrongQuestions = [];
+    currentIndex = 0;
+    score = 0;
+    startTime = Date.now();
+
+    document.getElementById('setup-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('game-screen').classList.remove('hidden');
+    document.getElementById('timer-wrap').style.visibility = timeLimit > 0 ? 'visible' : 'hidden';
+
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    clearInterval(timerInterval);
+    clearTimeout(flashTimeout);
+
+    const q = questions[currentIndex];
+    document.getElementById('progress-text').textContent = `第 ${currentIndex + 1} / ${questions.length} 題`;
+    document.getElementById('score-text').textContent = `答對：${score}`;
+    document.getElementById('strategy-badge').textContent = q.badge;
+
+    const vStage = document.getElementById('visual-stage');
+    const qText = document.getElementById('question-text');
+    const fMask = document.getElementById('flash-mask');
+    const badge = document.getElementById('feedback-badge');
+    const hintBox = document.getElementById('hint-container');
+
+    badge.classList.add('hidden');
+    hintBox.classList.add('hidden');
+    hintBox.innerHTML = '';
+    fMask.classList.add('hidden');
+    vStage.classList.remove('hidden');
+    qText.classList.remove('hidden');
+
+    vStage.innerHTML = '';
+    qText.textContent = '';
+
+    // 依據不同單元渲染具象/半具象/抽象畫面
+    if (q.topic === 'subitize-dice') {
+      vStage.innerHTML = `<div class="dice-wrap">${renderDiceHTML(q.ans)}</div>`;
+    } else if (q.topic === 'subitize-tenframe') {
+      vStage.innerHTML = renderTenFrameHTML(q.ans);
+    } else if (q.topic === 'subitize-two-dice') {
+      vStage.innerHTML = `<div class="dice-wrap">${renderDiceHTML(q.a)}<span style="font-size:2.5rem;font-weight:bold;">＋</span>${renderDiceHTML(q.b)}</div>`;
+    } else if (q.topic === 'tf-add') {
+      vStage.innerHTML = renderTenFrameHTML(q.a, q.b, 0);
+      qText.textContent = q.text;
+      qText.style.fontSize = '3.2rem';
+    } else if (q.topic === 'tf-sub') {
+      vStage.innerHTML = renderTenFrameHTML(q.ans, 0, q.b);
+      qText.textContent = q.text;
+      qText.style.fontSize = '3.2rem';
+    } else if (q.topic === 'tf-make10') {
+      vStage.innerHTML = renderTenFrameHTML(q.a, 0, 0);
+      qText.textContent = q.text;
+      qText.style.fontSize = '3.2rem';
+    } else if (q.topic === 'bond-family') {
+      vStage.innerHTML = `
+        <div class="bond-wrap">
+          <div class="bond-circle">${q.a}</div>
+          <div style="font-size:1.4rem;color:#94a3b8;font-weight:bold;">↙ ↘</div>
+          <div class="bond-bottom">
+            <div class="bond-circle">${q.b}</div>
+            <div class="bond-circle target">?</div>
+          </div>
+        </div>
+      `;
+    } else {
+      qText.textContent = q.text;
+      qText.style.fontSize = '4.6rem';
+    }
+
+    isAnswering = true;
+
+    // 快閃隱藏題目邏輯
+    if (flashDuration > 0) {
+      flashTimeout = setTimeout(() => {
+        if (isAnswering) {
+          vStage.classList.add('hidden');
+          qText.classList.add('hidden');
+          fMask.classList.remove('hidden');
+        }
+      }, flashDuration);
+    }
+
+    // 倒數計時條
+    if (timeLimit > 0) {
+      const bar = document.getElementById('timer-bar');
+      bar.style.width = '100%';
+      bar.style.background = 'var(--warning)';
+      const start = Date.now();
+      const totalMs = timeLimit * 1000;
+
+      timerInterval = setInterval(() => {
+        const elapsed = Date.now() - start;
+        const remainPct = Math.max(0, 100 - (elapsed / totalMs) * 100);
+        bar.style.width = remainPct + '%';
+
+        if (remainPct < 30) bar.style.background = 'var(--danger)';
+
+        if (elapsed >= totalMs) {
+          clearInterval(timerInterval);
+          handleTimeout();
+        }
+      }, 50);
+    }
+  }
+
+  function showHint() {
+    const q = questions[currentIndex];
+    const hintBox = document.getElementById('hint-container');
+    hintBox.classList.remove('hidden');
+
+    document.getElementById('visual-stage').classList.remove('hidden');
+    document.getElementById('question-text').classList.remove('hidden');
+    document.getElementById('flash-mask').classList.add('hidden');
+
+    let tfHTML = '';
+    if (!q.topic.startsWith('tf-') && q.topic !== 'subitize-tenframe') {
+      tfHTML = renderTenFrameHTML(q.tfBlue, q.tfOrange, q.tfCross);
+    }
+    hintBox.innerHTML = `${tfHTML}<div class="strategy-tip">💡 ${q.tip}</div>`;
+  }
+
+  function revealFullAnswer(q) {
+    document.getElementById('visual-stage').classList.remove('hidden');
+    document.getElementById('question-text').classList.remove('hidden');
+    document.getElementById('flash-mask').classList.add('hidden');
+
+    if (q.text) {
+      document.getElementById('question-text').textContent = q.text.replace('?', q.ans).replace('( ? )', q.ans);
+    } else if (q.topic === 'bond-family') {
+      const targetEl = document.querySelector('.bond-circle.target');
+      if (targetEl) targetEl.textContent = q.ans;
+    } else {
+      document.getElementById('question-text').textContent = `答案：${q.ans}`;
+      document.getElementById('question-text').style.fontSize = '2.6rem';
+    }
+  }
+
+  function submitAnswer(userAns) {
+    if (!isAnswering) return;
+    isAnswering = false;
+    clearInterval(timerInterval);
+    clearTimeout(flashTimeout);
+
+    const q = questions[currentIndex];
+    revealFullAnswer(q);
+
+    const badge = document.getElementById('feedback-badge');
+    badge.classList.remove('hidden', 'feedback-correct', 'feedback-wrong');
+
+    if (userAns === q.ans) {
+      score++;
+      playTone('correct');
+      badge.textContent = '⭕ 答對了！';
+      badge.classList.add('feedback-correct');
+    } else {
+      playTone('wrong');
+      badge.textContent = `❌ 你選 ${userAns}`;
+      badge.classList.add('feedback-wrong');
+      wrongQuestions.push(q);
+    }
+
+    setTimeout(nextQuestion, 900);
+  }
+
+  function handleTimeout() {
+    if (!isAnswering) return;
+    isAnswering = false;
+    clearTimeout(flashTimeout);
+
+    const q = questions[currentIndex];
+    revealFullAnswer(q);
+
+    const badge = document.getElementById('feedback-badge');
+    playTone('wrong');
+    badge.classList.remove('hidden', 'feedback-correct', 'feedback-wrong');
+    badge.textContent = '⏰ 時間到！';
+    badge.classList.add('feedback-wrong');
+    wrongQuestions.push(q);
+
+    setTimeout(nextQuestion, 1000);
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById('game-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('hidden');
+
+    const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
+    const accuracy = Math.round((score / questions.length) * 100);
+
+    document.getElementById('result-summary').innerHTML = `
+      <div>總題數：<strong>${questions.length}</strong> 題</div>
+      <div>答對題數：<strong style="color:var(--success);">${score}</strong> 題（正確率 <strong>${accuracy}%</strong>）</div>
+      <div>總花費時間：<strong>${elapsedSec}</strong> 秒</div>
+    `;
+
+    const wrongDiv = document.getElementById('wrong-list');
+    const retryBtn = document.getElementById('btn-retry-wrong');
+
+    if (wrongQuestions.length > 0) {
+      wrongDiv.classList.remove('hidden');
+      retryBtn.classList.remove('hidden');
+      const items = wrongQuestions.map(q => {
+        if (q.text) return q.text.replace('?', q.ans).replace('( ? )', q.ans);
+        if (q.topic === 'bond-family') return `${q.a} 分成 ${q.b} 和 ${q.ans}`;
+        return `${q.badge.split('：')[1] || '點數'} → 答案 ${q.ans}`;
+      }).join('、 ');
+      wrongDiv.innerHTML = `<strong>📌 建議重練的題目：</strong><br>${items}`;
+    } else {
+      wrongDiv.classList.add('hidden');
+      retryBtn.classList.add('hidden');
+    }
+  }
+
+  function retryWrong() {
+    startGame([...wrongQuestions]);
+  }
+
+  function quitGame() {
+    clearInterval(timerInterval);
+    clearTimeout(flashTimeout);
+    backToMenu();
+  }
+
+  function backToMenu() {
+    document.getElementById('game-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('setup-screen').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
