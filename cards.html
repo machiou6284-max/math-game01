@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>10以內加減法心算翻翻卡 - iPad互動版</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e293b 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 2px solid #4338ca;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .home-link {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .rule-select {
+      background: #1e293b;
+      color: #fde047;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      outline: none;
+      max-width: 240px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 20px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .progress-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.5);
+      padding: 8px 16px;
+      border-radius: 16px;
+      font-size: 1rem;
+      color: #cbd5e1;
+    }
+
+    .card-scene {
+      width: 100%;
+      max-width: 440px;
+      height: 230px;
+      perspective: 1000px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.25), 0 16px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-front {
+      background: #ffffff;
+      color: #0f172a;
+      border: 4px solid #e2e8f0;
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      color: #1e293b;
+      border: 4px solid #f59e0b;
+      transform: rotateY(180deg);
+    }
+
+    .rule-badge {
+      font-size: 0.9rem;
+      font-weight: bold;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-question {
+      font-size: 3.6rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .tap-tip {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-top: 12px;
+    }
+
+    .card-answer {
+      font-size: 4.2rem;
+      font-weight: 900;
+      color: #b45309;
+    }
+
+    .card-strategy {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #78350f;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 6px 14px;
+      border-radius: 12px;
+    }
+
+    .choices-section {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .choices-label {
+      text-align: center;
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #f8fafc;
+      color: #0f172a;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.85rem;
+      font-weight: 900;
+      padding: 14px 0;
+      box-shadow: 0 5px 0 #94a3b8;
+      cursor: pointer;
+      transition: transform 0.08s;
+    }
+
+    .choice-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+
+    .choice-btn.correct {
+      background: #22c55e;
+      color: #fff;
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .choice-btn.wrong {
+      background: #ef4444;
+      color: #fff;
+      box-shadow: 0 5px 0 #991b1b;
+    }
+
+    .bottom-controls {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 10px;
+    }
+
+    .ctrl-action {
+      flex: 1;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      box-shadow: 0 4px 0 #312e81;
+      cursor: pointer;
+    }
+
+    .ctrl-action:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #312e81;
+    }
+
+    .ctrl-flip {
+      background: #f59e0b;
+      color: #0f172a;
+      box-shadow: 0 4px 0 #b45309;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="nav-btn home-link">🏠 回遊戲首頁</a>
+
+    <select id="rule-selector" class="rule-select" onchange="changeRule()">
+      <option value="all">全部題型混合</option>
+      <option value="make10">湊十好朋友（和為10）</option>
+      <option value="doubles">雙胞胎數（同數相加）</option>
+      <option value="plus01">加 0 與加 1 規則</option>
+      <option value="sub10">10 減幾（補數練習）</option>
+      <option value="sub01">減 0、減 1 與減自己</option>
+    </select>
+
+    <button class="nav-btn" onclick="toggleFullScreen()">⛶ 全螢幕</button>
+  </header>
+
+  <main>
+    <div class="progress-bar">
+      <span>第 <strong id="card-num">1</strong> / <strong id="card-total">10</strong> 張</span>
+      <span>已學會：<strong id="mastered-count" style="color:#4ade80;">0</strong> 張</span>
+    </div>
+
+    <div class="card-scene" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <div class="rule-badge" id="front-rule">湊十好朋友</div>
+          <div class="card-question" id="front-q">3 + 7 = ?</div>
+          <div class="tap-tip">👆 點選下方答案框，或點卡片翻面看口訣</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-answer" id="back-ans">10</div>
+          <div class="card-strategy" id="back-tip">3 和 7 是湊十好朋友！</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="choices-section">
+      <div class="choices-label" id="status-tip">請點選正確答案：</div>
+      <div class="choices-grid" id="choices-grid"></div>
+    </div>
+
+    <div class="bottom-controls">
+      <button class="ctrl-action" onclick="prevCard()">❮ 上一張</button>
+      <button class="ctrl-action ctrl-flip" onclick="flipCard()">🔄 翻轉卡片</button>
+      <button class="ctrl-action" onclick="nextCard()">下一張 ❯</button>
+    </div>
+  </main>
+
+  <script>
+    const deckData = [
+      { rule: 'make10', label: '湊十好朋友', q: '1 + 9', ans: 10, tip: '1 和 9 剛好湊成 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '2 + 8', ans: 10, tip: '2 和 8 剛好湊成 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '3 + 7', ans: 10, tip: '3 和 7 剛好湊成 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '4 + 6', ans: 10, tip: '4 和 6 剛好湊成 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '5 + 5', ans: 10, tip: '兩隻手合起來剛好是 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '6 + 4', ans: 10, tip: '6 和 4 交換位置也是 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '7 + 3', ans: 10, tip: '7 和 3 剛好湊成 10！' },
+      { rule: 'make10', label: '湊十好朋友', q: '8 + 2', ans: 10, tip: '8 和 2 剛好湊成 10！' },
+      { rule: 'doubles', label: '雙胞胎數', q: '1 + 1', ans: 2, tip: '1 個加 1 個是 2！' },
+      { rule: 'doubles', label: '雙胞胎數', q: '2 + 2', ans: 4, tip: '雙胞胎 2 加 2 等於 4！' },
+      { rule: 'doubles', label: '雙胞胎數', q: '3 + 3', ans: 6, tip: '雙胞胎 3 加 3 等於 6！' },
+      { rule: 'doubles', label: '雙胞胎數', q: '4 + 4', ans: 8, tip: '雙胞胎 4 加 4 等於 8！' },
+      { rule: 'doubles', label: '雙胞胎數', q: '5 + 5', ans: 10, tip: '雙胞胎 5 加 5 等於 10！' },
+      { rule: 'plus01', label: '加 0 與加 1 規則', q: '6 + 0', ans: 6, tip: '任何數加 0 還是原來的數！' },
+      { rule: 'plus01', label: '加 0 與加 1 規則', q: '0 + 8', ans: 8, tip: '0 加任何數還是原來的數！' },
+      { rule: 'plus01', label: '加 0 與加 1 規則', q: '5 + 1', ans: 6, tip: '加 1 就是往上數 1 個！' },
+      { rule: 'plus01', label: '加 0 與加 1 規則', q: '7 + 1', ans: 8, tip: '7 往上數 1 個是 8！' },
+      { rule: 'plus01', label: '加 0 與加 1 規則', q: '8 + 1', ans: 9, tip: '8 往上數 1 個是 9！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 1', ans: 9, tip: '想一想：1 的湊十好朋友是 9！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 2', ans: 8, tip: '想一想：2 的湊十好朋友是 8！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 3', ans: 7, tip: '想一想：3 的湊十好朋友是 7！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 4', ans: 6, tip: '想一想：4 的湊十好朋友是 6！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 5', ans: 5, tip: '10 拿走一半剩下 5！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 7', ans: 3, tip: '7 的湊十好朋友是 3！' },
+      { rule: 'sub10', label: '10 減幾（補數）', q: '10 - 8', ans: 2, tip: '8 的湊十好朋友是 2！' },
+      { rule: 'sub01', label: '減 0、減 1 與減自己', q: '7 - 0', ans: 7, tip: '減 0 不變，還是 7！' },
+      { rule: 'sub01', label: '減 0、減 1 與減自己', q: '9 - 1', ans: 8, tip: '減 1 就是倒數 1 個！' },
+      { rule: 'sub01', label: '減 0、減 1 與減自己', q: '6 - 1', ans: 5, tip: '6 倒數 1 個是 5！' },
+      { rule: 'sub01', label: '減 0、減 1 與減自己', q: '8 - 8', ans: 0, tip: '全部拿走，剩下 0！' },
+      { rule: 'sub01', label: '減 0、減 1 與減自己', q: '5 - 5', ans: 0, tip: '自己減自己等於 0！' }
+    ];
+
+    let activeDeck = [...deckData];
+    let currentIndex = 0;
+    let masteredSet = new Set();
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(ok) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      if (ok) {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(783.99, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, now);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+    }
+
+    function changeRule() {
+      const val = document.getElementById('rule-selector').value;
+      activeDeck = val === 'all' ? [...deckData] : deckData.filter(item => item.rule === val);
+      activeDeck.sort(() => Math.random() - 0.5);
+      currentIndex = 0;
+      masteredSet.clear();
+      renderCard();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('flashcard');
+      cardEl.classList.remove('flipped');
+
+      const item = activeDeck[currentIndex];
+      document.getElementById('card-num').textContent = currentIndex + 1;
+      document.getElementById('card-total').textContent = activeDeck.length;
+      document.getElementById('mastered-count').textContent = masteredSet.size;
+
+      document.getElementById('front-rule').textContent = item.label;
+      document.getElementById('front-q').textContent = `${item.q} = ?`;
+      document.getElementById('back-ans').textContent = item.ans;
+      document.getElementById('back-tip').textContent = `💡 ${item.tip}`;
+
+      const tipEl = document.getElementById('status-tip');
+      tipEl.textContent = '請點選正確答案：';
+      tipEl.style.color = '#cbd5e1';
+
+      const opts = new Set([item.ans]);
+      while (opts.size < 4) {
+        const cand = Math.floor(Math.random() * 11);
+        if (cand !== item.ans) opts.add(cand);
+      }
+      const shuffled = Array.from(opts).sort(() => Math.random() - 0.5);
+
+      const grid = document.getElementById('choices-grid');
+      grid.innerHTML = '';
+      shuffled.forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = num;
+        btn.onclick = () => checkChoice(num, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkChoice(val, btn) {
+      initAudio();
+      const item = activeDeck[currentIndex];
+      const tipEl = document.getElementById('status-tip');
+
+      if (val === item.ans) {
+        btn.classList.add('correct');
+        playSound(true);
+        tipEl.textContent = '⭕ 答對了！卡片翻面看口訣！';
+        tipEl.style.color = '#4ade80';
+        masteredSet.add(currentIndex);
+        document.getElementById('mastered-count').textContent = masteredSet.size;
+        document.getElementById('flashcard').classList.add('flipped');
+      } else {
+        btn.classList.add('wrong');
+        playSound(false);
+        tipEl.textContent = '❌ 再試一次，或點卡片翻面看提示！';
+        tipEl.style.color = '#f87171';
+      }
+    }
+
+    function flipCard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % activeDeck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      currentIndex = (currentIndex - 1 + activeDeck.length) % activeDeck.length;
+      renderCard();
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    activeDeck.sort(() => Math.random() - 0.5);
+    renderCard();
+  </script>
+</body>
+</html>
